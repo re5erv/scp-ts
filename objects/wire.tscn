@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://direnie1xo3mx"]
+
+[ext_resource type="Script" uid="uid://bu7f1t4d5oy73" path="res://scripts/wire.gd" id="1_x8qk0"]
+[ext_resource type="PackedScene" uid="uid://du2lj8unlbc8m" path="res://gui/interact_b.tscn" id="2_f6qm5"]
+[ext_resource type="Texture2D" uid="uid://booube60r5kca" path="res://textures/worldtileset.png" id="2_ysrfj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6qm5"]
+atlas = ExtResource("2_ysrfj")
+region = Rect2(0, 160, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7h32p"]
+atlas = ExtResource("2_ysrfj")
+region = Rect2(0, 192, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6qm5")
+}],
+"loop": 1,
+"name": &"broken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7h32p")
+}],
+"loop": 1,
+"name": &"fine",
+"speed": 5.0
+}]
+
+[node name="Wire" type="Node2D" unique_id=1459833962]
+script = ExtResource("1_x8qk0")
+button_scene = ExtResource("2_f6qm5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1217015953]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"broken"

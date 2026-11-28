@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://2t72l7o1ddpv"]
+
+[ext_resource type="Script" uid="uid://x7667bbluojh" path="res://scripts/stanokgas.gd" id="1_qdwwt"]
+[ext_resource type="Texture2D" uid="uid://booube60r5kca" path="res://textures/worldtileset.png" id="2_nq7j8"]
+[ext_resource type="PackedScene" uid="uid://du2lj8unlbc8m" path="res://gui/interact_b.tscn" id="2_x3kmt"]
+
+[node name="stanokgas" type="Node2D" unique_id=1617220151]
+script = ExtResource("1_qdwwt")
+button_scene = ExtResource("2_x3kmt")
+station_type = "gas"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=455421488]
+texture = ExtResource("2_nq7j8")
+region_enabled = true
+region_rect = Rect2(32, 176, 16, 16)

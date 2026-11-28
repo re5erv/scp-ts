@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://du2lj8unlbc8m"]
+
+[ext_resource type="Script" uid="uid://b8w2uyafbejon" path="res://scripts/intbutton.gd" id="1_xtwib"]
+[ext_resource type="Texture2D" uid="uid://dtvfo02irirol" path="res://textures/buttonent.png" id="2_afktu"]
+[ext_resource type="Script" uid="uid://c5x3k7ew0p3l1" path="res://scripts/spinch.gd" id="3_6iepd"]
+[ext_resource type="FontFile" uid="uid://coc4ej7wrklgh" path="res://other/determination.otf" id="3_afktu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6iepd"]
+atlas = ExtResource("2_afktu")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ny2kb"]
+atlas = ExtResource("2_afktu")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvkj6"]
+atlas = ExtResource("2_afktu")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4cdof"]
+atlas = ExtResource("2_afktu")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vxo3"]
+atlas = ExtResource("2_afktu")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7uk8"]
+atlas = ExtResource("2_afktu")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ux8rj"]
+atlas = ExtResource("2_afktu")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6iepd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ny2kb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvkj6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4cdof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vxo3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7uk8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ux8rj")
+}],
+"loop": 0,
+"name": &"hold",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+
+[node name="Button" type="Area2D" unique_id=2053488785]
+modulate = Color(1, 1, 1, 0.69803923)
+z_index = 1000
+scale = Vector2(0.87999845, 0.87999845)
+collision_mask = 2
+script = ExtResource("1_xtwib")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1304676006]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"hold"
+script = ExtResource("3_6iepd")
+
+[node name="Label" type="Label" parent="AnimatedSprite2D" unique_id=748160993]
+offset_left = -9.000001
+offset_top = -17.000002
+offset_right = 71.0
+offset_bottom = 5.999998
+scale = Vector2(0.23999941, 0.23999941)
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_afktu")
+text = "починить "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1158727350]
+shape = SubResource("CircleShape2D_bhunq")

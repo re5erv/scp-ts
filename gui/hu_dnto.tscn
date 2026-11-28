@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bd7fomi4qe2sr"]
+
+[ext_resource type="Texture2D" uid="uid://r1twa2reqki4" path="res://textures/healpng.png" id="1_ao464"]
+[ext_resource type="Script" uid="uid://bjnl6mq6usad" path="res://scripts/hu_dnto.gd" id="1_vjg28"]
+[ext_resource type="Texture2D" uid="uid://cgi78t21rgouc" path="res://textures/gaspng.png" id="2_vjg28"]
+[ext_resource type="Texture2D" uid="uid://ctootbbhc2ghy" path="res://textures/toolpng.png" id="3_4lglv"]
+
+[node name="HUDnto" type="CanvasLayer" unique_id=1770919541]
+script = ExtResource("1_vjg28")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1042182755]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -134.0
+offset_right = 180.0
+offset_bottom = -78.0
+grow_vertical = 0
+scale = Vector2(2.0000007, 2.0000007)
+
+[node name="Health" type="HBoxContainer" parent="VBoxContainer" unique_id=2114517303]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Health" unique_id=784330264]
+layout_mode = 2
+texture = ExtResource("1_ao464")
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/Health" unique_id=593813739]
+custom_minimum_size = Vector2(160, 16)
+custom_maximum_size = Vector2(160, 16)
+layout_mode = 2
+size_flags_vertical = 1
+show_percentage = false
+
+[node name="Gas" type="HBoxContainer" parent="VBoxContainer" unique_id=509943429]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Gas" unique_id=856157000]
+layout_mode = 2
+texture = ExtResource("2_vjg28")
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/Gas" unique_id=1079005332]
+custom_minimum_size = Vector2(160, 16)
+custom_maximum_size = Vector2(160, 16)
+layout_mode = 2
+size_flags_vertical = 1
+show_percentage = false
+
+[node name="Tools" type="HBoxContainer" parent="VBoxContainer" unique_id=626154691]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Tools" unique_id=1586882087]
+layout_mode = 2
+texture = ExtResource("3_4lglv")
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/Tools" unique_id=1147095557]
+custom_minimum_size = Vector2(160, 16)
+custom_maximum_size = Vector2(160, 16)
+layout_mode = 2
+size_flags_vertical = 1
+show_percentage = false
