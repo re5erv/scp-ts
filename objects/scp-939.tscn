@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://b87qg1op3p4cf"]
+
+[ext_resource type="Texture2D" uid="uid://de2c6cr4a6lex" path="res://textures/scp939.png" id="1_pw7fk"]
+[ext_resource type="Script" uid="uid://bi7ff2itphd1h" path="res://scripts/scp_939.gd" id="1_yeopr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2osso"]
+atlas = ExtResource("1_pw7fk")
+region = Rect2(0, 82, 62, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3q8ir"]
+atlas = ExtResource("1_pw7fk")
+region = Rect2(0, 0, 62, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5o0mg"]
+atlas = ExtResource("1_pw7fk")
+region = Rect2(0, 246, 62, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijgb8"]
+atlas = ExtResource("1_pw7fk")
+region = Rect2(0, 164, 62, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijorc"]
+atlas = ExtResource("1_pw7fk")
+region = Rect2(0, 328, 62, 82)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2osso")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3q8ir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5o0mg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijgb8")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijorc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bhunq"]
+height = 62.0
+
+[node name="scp-939" type="CharacterBody2D" unique_id=19662165]
+z_index = 17
+collision_layer = 8
+script = ExtResource("1_yeopr")
+speed = 50.0
+chase_speed = 80.0
+hearing_range = 100.0
+break_radius = 30.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=831153768]
+sprite_frames = SubResource("SpriteFrames_bhunq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1433405342]
+shape = SubResource("CapsuleShape2D_bhunq")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1669671559]
+target_position = Vector2(0, -44)

@@ -8,8 +8,7 @@ extends Area2D
 
 var is_holding: bool = false
 var hold_timer: float = 0.0
-var life_timer: float = 0.0 
-var max_life_time: float = 5.0 
+var is_indicator: bool = false
 
 func _ready():
 	add_to_group("interact_buttons")
@@ -22,37 +21,50 @@ func _ready():
 		sprite.sprite_frames.set_animation_speed("hold", frame_count / hold_time_needed)
 		sprite.sprite_frames.set_animation_loop("hold", false)
 
-func _process(delta: float) -> void:
-	if visible and not is_holding:
-		life_timer += delta
-		if life_timer >= max_life_time:
-			queue_free() 
+func refresh_indicator():
+	if is_indicator:
+		var parent = get_parent()
+		if parent and parent.has_method("update_button_visual"):
+			parent.update_button_visual()
 
+func _process(delta: float) -> void:
 	if is_holding:
 		hold_timer += delta
-		if hold_timer >= hold_time_needed:
+		if hold_timer >= hold_time_needed and not is_indicator:
 			finish_action()
 
 func start_hold():
 	if not visible: return
 	is_holding = true
 	hold_timer = 0.0
-	life_timer = 0.0 
-	sprite.play("hold")
+	if not is_indicator:
+		sprite.play("hold")
 
 func stop_hold():
 	if not visible: return
 	is_holding = false
-	sprite.stop()
-	sprite.frame = 0
+	if not is_indicator:
+		sprite.stop()
+		sprite.frame = 0
 	hold_timer = 0.0
 
 func finish_action():
 	is_holding = false
-	hide()
 	
 	var parent = get_parent()
 	if parent and parent.has_method("on_button_pressed"):
 		parent.on_button_pressed(action_name)
 		
-	queue_free()
+	if action_name != "Дверь":
+		hide()
+		queue_free()
+
+func update_progress(percent: float):
+	if is_holding and not is_indicator: return
+	sprite.stop()
+	if percent >= 0.95: sprite.frame = 5
+	elif percent >= 0.85: sprite.frame = 4
+	elif percent >= 0.60: sprite.frame = 3
+	elif percent >= 0.30: sprite.frame = 2
+	elif percent >= 0.10: sprite.frame = 1
+	else: sprite.frame = 0

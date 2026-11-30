@@ -1,28 +1,21 @@
 extends Node2D
 
-@export var break_interval: float = 5.0 
-@export var is_broken: bool = false 
 @export var button_scene: PackedScene 
 @export var smoke_scene: PackedScene
+@export var repair_cost: float = 40.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-var timer: float = 0.0
 var spawned_button = null
 var spawned_smokes: Array = []
+var is_broken = false
 
 func _ready():
+	add_to_group("breakable_objects")
 	update_visuals()
-	if is_broken: break_pipe() 
-	else: timer = break_interval
 
-func _process(delta):
-	if not is_broken:
-		timer -= delta
-		if timer <= 0.0: break_pipe()
-
-func break_pipe():
+func force_break():
+	if is_broken: return
 	is_broken = true
-	timer = 0.0
 	update_visuals()
 	
 	if button_scene and spawned_button == null:
@@ -35,7 +28,8 @@ func break_pipe():
 			var new_smoke = smoke_scene.instantiate()
 			add_child(new_smoke)
 			var angle = randf_range(0, TAU) 
-			new_smoke.position = Vector2(cos(angle), sin(angle)) * 20.0 
+			var distance = randf_range(20.0, 60.0)
+			new_smoke.position = Vector2(cos(angle), sin(angle)) * distance 
 			spawned_smokes.append(new_smoke)
 
 func update_visuals():
@@ -44,8 +38,15 @@ func update_visuals():
 		else: sprite.play("fine")
 
 func on_button_pressed(_action_name):
+	if not is_broken: return
+	
+	var player = get_tree().get_first_node_in_group("player")
+	if player and player.current_tools < repair_cost:
+		return
+	if player:
+		player.use_tool_amount(repair_cost)
+		
 	is_broken = false
-	timer = break_interval 
 	update_visuals()
 	
 	if is_instance_valid(spawned_button):

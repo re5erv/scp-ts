@@ -1,55 +1,20 @@
 [gd_scene format=3 uid="uid://btcv1s7bfvfgi"]
 
 [ext_resource type="Script" uid="uid://rihp5rydx2fh" path="res://scripts/engineer.gd" id="1_whkhk"]
+[ext_resource type="SpriteFrames" uid="uid://dho7ddr1h8c2v" path="res://SpriteFrames/mask.tres" id="2_3prlf"]
 [ext_resource type="SpriteFrames" uid="uid://cxytueq1in7td" path="res://SpriteFrames/telo.tres" id="3_3frgb"]
 [ext_resource type="SpriteFrames" uid="uid://ddhvycw8kom6j" path="res://SpriteFrames/nogi.tres" id="3_w407g"]
+[ext_resource type="PackedScene" uid="uid://bd7fomi4qe2sr" path="res://gui/hu_dnto.tscn" id="4_3prlf"]
+[ext_resource type="Script" uid="uid://fp14e01576aw" path="res://scripts/camera_2d.gd" id="5_w407g"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
 height = 22.0
 
-[sub_resource type="GDScript" id="GDScript_3prlf"]
-script/source = "extends Camera2D
-
-@export var follow_speed = 10.0
-@export var offset_y = 0.0
-
-var zoom_level = 5.0
-var min_zoom = 3.0
-var max_zoom = 8.0
-var zoom_step = 0.5
-
-func _ready():
-	add_to_group(\"main_camera\")
-	zoom = Vector2(zoom_level, zoom_level)
-	snap_to_parent()
-	
-
-func _process(delta):
-	var parent = get_parent()
-	if parent and parent.is_in_group(\"player\"):
-		var target_pos = parent.global_position + Vector2(0, offset_y)
-		global_position = global_position.lerp(target_pos, follow_speed * delta)
-
-func snap_to_parent():
-	var parent = get_parent()
-	if parent:
-		global_position = parent.global_position + Vector2(0, offset_y)
-
-func _unhandled_input(event):
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
-			zoom_level = clamp(zoom_level + zoom_step, min_zoom, max_zoom)
-			zoom = Vector2(zoom_level, zoom_level)
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
-			zoom_level = clamp(zoom_level - zoom_step, min_zoom, max_zoom)
-			zoom = Vector2(zoom_level, zoom_level)
-"
-
 [node name="Character" type="CharacterBody2D" unique_id=697022508 groups=["human"]]
 z_index = 3
 collision_layer = 2
-collision_mask = 11
+collision_mask = 3
 script = ExtResource("1_whkhk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1611413304]
@@ -64,7 +29,14 @@ animation = &"Larp"
 [node name="Legs" type="AnimatedSprite2D" parent="Torso" unique_id=92399531]
 z_index = -1
 sprite_frames = ExtResource("3_w407g")
-animation = &"Walk"
+animation = &"CrabLeft"
+
+[node name="HUDnto" parent="." unique_id=1770919541 instance=ExtResource("4_3prlf")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=70920804]
-script = SubResource("GDScript_3prlf")
+script = ExtResource("5_w407g")
+
+[node name="Mask" type="AnimatedSprite2D" parent="." unique_id=1449646473]
+z_index = 4
+sprite_frames = ExtResource("2_3prlf")
+animation = &"Larp"

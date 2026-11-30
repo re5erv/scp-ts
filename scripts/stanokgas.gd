@@ -2,9 +2,12 @@ extends Node2D
 
 @export var button_scene: PackedScene 
 @export_enum("tool", "gas") var station_type: String = "tool" 
+@export var fill_speed: float = 40.0
 
 @onready var hud = get_tree().get_first_node_in_group("hud")
 var spawned_button = null
+var is_refueling: bool = false
+var player = null
 
 func _ready():
 	if button_scene:
@@ -20,13 +23,47 @@ func _ready():
 			elif station_type == "gas":
 				label_node.text = "Противогаз"
 				spawned_button.action_name = "Противогаз"
+				
+		spawned_button.is_indicator = true
 		spawned_button.show()
+		
+		player = get_tree().get_first_node_in_group("player")
+		update_button_visual()
+
+func _process(delta):
+	if is_refueling and player:
+		if station_type == "tool":
+			if player.current_tools < player.max_tools:
+				player.current_tools = minf(player.current_tools + fill_speed * delta, player.max_tools)
+				player.tools_changed.emit(player.current_tools, player.max_tools)
+			else:
+				is_refueling = false
+		elif station_type == "gas":
+			if player.current_gas < player.max_gas:
+				player.current_gas = minf(player.current_gas + fill_speed * delta, player.max_gas)
+				player.gas_changed.emit(player.current_gas, player.max_gas)
+			else:
+				is_refueling = false
+				
+		update_button_visual()
 
 func on_button_pressed(_action_name):
-	if not hud: return
+	pass
+
+func start_hold():
+	is_refueling = true
+
+func stop_hold():
+	is_refueling = false
+
+func update_button_visual():
+	if not spawned_button or not player: return
 	
+	var percent = 0.0
 	if station_type == "tool":
-		hud.add_tool()
+		percent = player.current_tools / player.max_tools
 	elif station_type == "gas":
-		hud.current_gas = hud.max_gas
-		hud.gas_bar.value = hud.current_gas
+		percent = player.current_gas / player.max_gas
+		
+	if spawned_button.has_method("update_progress"):
+		spawned_button.update_progress(percent)

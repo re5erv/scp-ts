@@ -4,46 +4,105 @@ extends CanvasLayer
 @onready var gas_bar: ProgressBar = $VBoxContainer/Gas/ProgressBar
 @onready var tools_bar: ProgressBar = $VBoxContainer/Tools/ProgressBar
 
-var max_health = 100.0
-var current_health = 100.0
-var max_gas = 100.0
-var current_gas = 100.0
-var max_tools = 3.0
-var current_tools = 3.0
+@onready var time_label: Label = $TimerPanel/TimeLabel
+@onready var ticker_label: Label = $TickerPanel/TickerLabel
+
+var time_left = 600.0
+var is_active = true
+var ticker_speed = 100.0
+var is_moving = false
+var idle_text = "   ●   "
 
 func _ready():
-	health_bar.max_value = max_health
-	health_bar.value = current_health
-	health_bar.modulate = Color(1.0, 0.5, 0.0) 
+	health_bar.modulate = Color(1.0, 0.5, 0.0)
+	gas_bar.modulate = Color(0.2, 0.8, 0.2)
+	tools_bar.modulate = Color(0.7, 0.7, 0.7)
 	
-	gas_bar.max_value = max_gas
-	gas_bar.value = current_gas
-	gas_bar.modulate = Color(0.2, 0.8, 0.2) 
+	await get_tree().process_frame
 	
-	tools_bar.max_value = max_tools
-	tools_bar.value = current_tools
-	tools_bar.modulate = Color(0.7, 0.7, 0.7) 
-
-
-
-func take_damage(amount):
-	current_health = clamp(current_health - amount, 0, max_health)
-	health_bar.value = current_health
-	if current_health <= 0:
-		print("Game Over")
-
-func use_gas(amount):
-	current_gas = clamp(current_gas - amount, 0, max_gas)
-	gas_bar.value = current_gas
-
-func use_tool():
-	if current_tools > 0:
-		current_tools -= 1
-		tools_bar.value = current_tools
-		return true
+	var player = get_tree().get_first_node_in_group("player")
+	if player:
+		bind_stats(player)
 	else:
-		return false
+		print("HUD: Игрок не найден при старте!")
+		
+	start_idle_ticker()
 
-func add_tool():
-	current_tools = clamp(current_tools + 1, 0, max_tools)
-	tools_bar.value = current_tools
+func start_idle_ticker():
+	ticker_label.text = idle_text
+	await get_tree().process_frame
+	ticker_label.position.x = 1152.0
+	ticker_label.position.y = -2.0
+	ticker_label.visible = true
+	is_moving = true
+
+func bind_stats(stats):
+	if stats.health_changed.is_connected(_on_health_changed):
+		return
+		
+	health_bar.max_value = stats.max_health
+	health_bar.value = stats.current_health
+	gas_bar.max_value = stats.max_gas
+	gas_bar.value = stats.current_gas
+	tools_bar.max_value = stats.max_tools
+	tools_bar.value = stats.current_tools
+
+	stats.health_changed.connect(_on_health_changed)
+	stats.gas_changed.connect(_on_gas_changed)
+	stats.tools_changed.connect(_on_tools_changed)
+	stats.died.connect(_on_died)
+
+func _on_health_changed(current, _max_value):
+	health_bar.value = current
+
+func _on_gas_changed(current, _max_value):
+	gas_bar.value = current
+
+func _on_tools_changed(current, _max_value):
+	tools_bar.value = current
+
+func _on_died():
+	print("Game Over")
+
+func _process(delta):
+	if not is_active: return
+	
+	time_left -= delta
+	if time_left <= 0:
+		time_left = 0
+		is_active = false
+		_on_evacuation()
+		return
+		
+	var minutes = int(time_left) / 60
+	var seconds = int(time_left) % 60
+	time_label.text = "%02d:%02d" % [minutes, seconds]
+	
+	if time_left < 60.0:
+		time_label.modulate = Color(1, 0, 0) if int(time_left) % 2 == 0 else Color(1, 1, 1)
+	else:
+		time_label.modulate = Color(1, 1, 1)
+	
+	if is_moving and ticker_label.visible:
+		ticker_label.position.x -= ticker_speed * delta
+		
+		if ticker_label.position.x + ticker_label.size.x < 0:
+			if ticker_label.text == idle_text:
+				ticker_label.position.x = 1152.0
+			else:
+				ticker_label.visible = false
+				is_moving = false
+				start_idle_ticker()
+
+func show_news(msg: String):
+	ticker_label.position.x = 1152.0
+	ticker_label.visible = true
+	ticker_label.text = msg + " /// "
+	
+	await get_tree().process_frame
+	ticker_label.position.x = 1152.0
+	is_moving = true
+
+func _on_evacuation():
+	print("Эвакуация! Игрок выжил.")
+	get_tree().paused = true

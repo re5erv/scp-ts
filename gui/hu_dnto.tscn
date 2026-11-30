@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://bjnl6mq6usad" path="res://scripts/hu_dnto.gd" id="1_vjg28"]
 [ext_resource type="Texture2D" uid="uid://cgi78t21rgouc" path="res://textures/gaspng.png" id="2_vjg28"]
 [ext_resource type="Texture2D" uid="uid://ctootbbhc2ghy" path="res://textures/toolpng.png" id="3_4lglv"]
+[ext_resource type="FontFile" uid="uid://coc4ej7wrklgh" path="res://other/determination.otf" id="5_50a37"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
+bg_color = Color(0, 0, 0, 0.08627451)
 
 [node name="HUDnto" type="CanvasLayer" unique_id=1770919541]
 script = ExtResource("1_vjg28")
@@ -59,3 +63,55 @@ custom_maximum_size = Vector2(160, 16)
 layout_mode = 2
 size_flags_vertical = 1
 show_percentage = false
+
+[node name="Label" type="Label" parent="." unique_id=1223461864]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="TimerPanel" type="Panel" parent="." unique_id=1580407764]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -576.0
+offset_right = 576.0
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
+
+[node name="TimeLabel" type="Label" parent="TimerPanel" unique_id=1282946096]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_50a37")
+theme_override_font_sizes/font_size = 36
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TickerPanel" type="Panel" parent="." unique_id=484759102]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhunq")
+
+[node name="TickerLabel" type="Label" parent="TickerPanel" unique_id=1786561571]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -11.5
+offset_right = 19.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "label"

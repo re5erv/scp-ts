@@ -105,6 +105,14 @@ animations = [{
 "texture": SubResource("AtlasTexture_3v2ag")
 }],
 "loop": 1,
+"name": &"Dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}],
+"loop": 1,
 "name": &"Larp",
 "speed": 5.0
 }, {

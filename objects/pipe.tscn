@@ -32,6 +32,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(17, 16)
+
 [node name="Pipe" type="Node2D" unique_id=1459833962]
 script = ExtResource("1_ggqhp")
 button_scene = ExtResource("2_ph45s")
@@ -40,3 +43,11 @@ smoke_scene = ExtResource("3_ph45s")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1217015953]
 sprite_frames = SubResource("SpriteFrames_bhunq")
 animation = &"broken"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1536866285]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=643505621]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_bhunq")
