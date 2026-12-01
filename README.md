@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img width="494" height="494" alt="SCP_TS" src="https://github.com/user-attachments/assets/c1d11973-2db8-410b-a3b9-d52421d58b46" />
+<img width="494" height="494" alt="SCP Troubleshooting" src="images/SCP_TS.png" />
 
 </div>
 
@@ -25,9 +25,13 @@
 
 ### SCP-939
 
+<img src="images/scp939s.png" width="150" alt="SCP-939" />
+
 От него нужно убегать и прятаться за дверьми.
 
 ### SCP-173
+
+<img src="images/scp173s.png" width="150" alt="SCP-173" />
 
 На него нужно смотреть. Он двигается, пока ты не видишь его, и убивает, если подобраться к тебе незамеченным.
 
