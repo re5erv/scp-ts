@@ -173,8 +173,13 @@ func die():
 	if Legs_sprite: Legs_sprite.play("Dead")
 	if Mask_sprite:
 		Mask_sprite.play("Dead")
+		$Damage3.play()
 		update_mask_visibility()
 	died.emit()
+	
+	await get_tree().create_timer(1.5).timeout
+	var end_scene = get_tree().get_first_node_in_group("end_scene")
+	if end_scene: end_scene.show_end(false)
 
 func update_interact_button():
 	if is_dead: return

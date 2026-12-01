@@ -5,6 +5,9 @@ extends Node2D
 @export var fill_speed: float = 40.0
 
 @onready var hud = get_tree().get_first_node_in_group("hud")
+@onready var sound_full: AudioStreamPlayer2D = $Full
+@onready var sound_full2: AudioStreamPlayer2D = $Full2
+
 var spawned_button = null
 var is_refueling: bool = false
 var player = null
@@ -37,13 +40,13 @@ func _process(delta):
 				player.current_tools = minf(player.current_tools + fill_speed * delta, player.max_tools)
 				player.tools_changed.emit(player.current_tools, player.max_tools)
 			else:
-				is_refueling = false
+				stop_hold()
 		elif station_type == "gas":
 			if player.current_gas < player.max_gas:
 				player.current_gas = minf(player.current_gas + fill_speed * delta, player.max_gas)
 				player.gas_changed.emit(player.current_gas, player.max_gas)
 			else:
-				is_refueling = false
+				stop_hold()
 				
 		update_button_visual()
 
@@ -51,13 +54,32 @@ func on_button_pressed(_action_name):
 	pass
 
 func start_hold():
+	if not player: return
+	
+	# Проверка: если уже все заполнено, играем звук ошибки и НЕ начинаем
+	if station_type == "tool" and player.current_tools >= player.max_tools:
+		if is_instance_valid(sound_full2): sound_full2.play()
+		return
+	if station_type == "gas" and player.current_gas >= player.max_gas:
+		if is_instance_valid(sound_full2): sound_full2.play()
+		return
+		
 	is_refueling = true
+	if is_instance_valid(sound_full) and not sound_full.playing:
+		sound_full.play()
 
 func stop_hold():
 	is_refueling = false
+	if is_instance_valid(sound_full):
+		sound_full.stop()
 
 func update_button_visual():
-	if not spawned_button or not player: return
+	if not spawned_button: return
+	
+	if not player or not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("player")
+		
+	if not player: return
 	
 	var percent = 0.0
 	if station_type == "tool":

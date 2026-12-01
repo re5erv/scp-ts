@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://b7l4agpy7frkt" path="res://textures/scp173.png" id="1_3j6pa"]
 [ext_resource type="Script" uid="uid://bre0que1j2sxm" path="res://scripts/scp_173.gd" id="1_dh8iy"]
+[ext_resource type="AudioStream" uid="uid://brslc7vq4rhg4" path="res://sounds/StoneDrag.ogg" id="3_70dxn"]
+[ext_resource type="AudioStream" uid="uid://b43xyiq2bnv8" path="res://sounds/Horror1.ogg" id="4_4cp2o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
 radius = 7.071068
@@ -19,3 +21,11 @@ shape = SubResource("CircleShape2D_bhunq")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=130114479]
 target_position = Vector2(0, -45)
+
+[node name="StoneDrag" type="AudioStreamPlayer2D" parent="." unique_id=1953978246]
+stream = ExtResource("3_70dxn")
+max_distance = 250.0
+
+[node name="Horror1" type="AudioStreamPlayer" parent="." unique_id=1262639531]
+stream = ExtResource("4_4cp2o")
+volume_db = -8.0

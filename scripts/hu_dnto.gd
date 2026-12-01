@@ -9,7 +9,7 @@ extends CanvasLayer
 
 var time_left = 600.0
 var is_active = true
-var ticker_speed = 100.0
+var ticker_speed = 150.0
 var is_moving = false
 var idle_text = "   ●   "
 
@@ -25,14 +25,14 @@ func _ready():
 		bind_stats(player)
 	else:
 		print("HUD: Игрок не найден при старте!")
-		
-	start_idle_ticker()
+	
+	await get_tree().create_timer(5.0).timeout
+	if not is_moving:
+		start_idle_ticker()
 
 func start_idle_ticker():
 	ticker_label.text = idle_text
-	await get_tree().process_frame
 	ticker_label.position.x = 1152.0
-	ticker_label.position.y = -2.0
 	ticker_label.visible = true
 	is_moving = true
 
@@ -63,6 +63,14 @@ func _on_tools_changed(current, _max_value):
 
 func _on_died():
 	print("Game Over")
+	is_active = false
+
+func _on_evacuation():
+	var player = get_tree().get_first_node_in_group("player")
+	if is_instance_valid(player) and player.is_dead: return
+	var end_scene = get_tree().get_first_node_in_group("end_scene")
+	if is_instance_valid(end_scene):
+		end_scene.show_end(true)
 
 func _process(delta):
 	if not is_active: return
@@ -94,15 +102,10 @@ func _process(delta):
 				is_moving = false
 				start_idle_ticker()
 
+# НОВАЯ ФУНКЦИЯ БЕЗ ОЖИДАНИЯ
 func show_news(msg: String):
-	ticker_label.position.x = 1152.0
+	is_moving = false # Мгновенно останавливаем предыдущую строку
+	ticker_label.text = msg # Мгновенно меняем текст
+	ticker_label.position.x = 1152.0 # Мгновенно телепортируем
 	ticker_label.visible = true
-	ticker_label.text = msg + " /// "
-	
-	await get_tree().process_frame
-	ticker_label.position.x = 1152.0
 	is_moving = true
-
-func _on_evacuation():
-	print("Эвакуация! Игрок выжил.")
-	get_tree().paused = true

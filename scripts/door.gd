@@ -9,8 +9,10 @@ extends StaticBody2D
 
 var spawned_button = null
 var player_ref = null
+var is_forced_open = false
 
 func _ready():
+	add_to_group("doors")
 	if button_scene:
 		spawned_button = button_scene.instantiate()
 		add_child(spawned_button)
@@ -31,16 +33,35 @@ func _ready():
 	update_visuals()
 
 func _process(_delta):
+	check_power_grid()
+	
 	if not is_instance_valid(player_ref) or not player_ref.is_inside_tree():
 		player_ref = get_tree().get_first_node_in_group("player")
 		
 	if is_instance_valid(player_ref) and is_instance_valid(spawned_button):
 		if spawned_button == player_ref.current_button:
 			player_ref.current_interact_range = extended_range
-		elif player_ref.current_button == null or player_ref.current_button.action_name != "Дверь":
+		elif player_ref.current_interact_range == extended_range and (player_ref.current_button == null or player_ref.current_button.action_name != "Дверь"):
 			player_ref.current_interact_range = player_ref.base_interact_range
 
+func check_power_grid():
+	var wires = get_tree().get_nodes_in_group("wires")
+	var broken_count = 0
+	for w in wires:
+		if "is_broken" in w and w.is_broken:
+			broken_count += 1
+			
+	# Если сломано 3 и больше проводов — принудительно открываем
+	if broken_count >= 3:
+		if not is_forced_open:
+			is_forced_open = true
+			is_closed = false
+			update_visuals()
+	else:
+		is_forced_open = false
+
 func on_button_pressed(_action_name):
+	if is_forced_open: return # Нельзя закрыть, если нет питания
 	toggle_door()
 
 func toggle_door():
@@ -56,8 +77,10 @@ func toggle_door():
 func update_visuals():
 	if is_instance_valid(sprite):
 		if is_closed:
+			$Close.play()
 			sprite.play("closed")
-			collision.disabled = false
+			collision.set_deferred("disabled", false)
 		else:
+			$Open.play()
 			sprite.play("opened")
-			collision.disabled = true
+			collision.set_deferred("disabled", true)

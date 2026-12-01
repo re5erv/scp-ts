@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bu7f1t4d5oy73" path="res://scripts/wire.gd" id="1_x8qk0"]
 [ext_resource type="PackedScene" uid="uid://du2lj8unlbc8m" path="res://gui/interact_b.tscn" id="2_f6qm5"]
 [ext_resource type="Texture2D" uid="uid://booube60r5kca" path="res://textures/worldtileset.png" id="2_ysrfj"]
+[ext_resource type="AudioStream" uid="uid://bvoofnmjbittg" path="res://sounds/Electro.ogg" id="4_3n2j6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f6qm5"]
 atlas = ExtResource("2_ysrfj")
@@ -60,3 +61,9 @@ button_scene = ExtResource("2_f6qm5")
 sprite_frames = SubResource("SpriteFrames_bhunq")
 animation = &"broken"
 frame_progress = 0.5386667
+
+[node name="Electro" type="AudioStreamPlayer2D" parent="." unique_id=2138413287]
+stream = ExtResource("4_3n2j6")
+volume_db = -2.0
+max_distance = 150.0
+parameters/looping = true

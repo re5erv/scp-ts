@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://x7667bbluojh" path="res://scripts/stanokgas.gd" id="1_qdwwt"]
 [ext_resource type="Texture2D" uid="uid://booube60r5kca" path="res://textures/worldtileset.png" id="2_nq7j8"]
 [ext_resource type="PackedScene" uid="uid://du2lj8unlbc8m" path="res://gui/interact_b.tscn" id="2_x3kmt"]
+[ext_resource type="AudioStream" uid="uid://bb7lcj4spwapb" path="res://sounds/Full.mp3" id="4_0x8wm"]
+[ext_resource type="AudioStream" uid="uid://bou2xxf7s20rr" path="res://sounds/Button2.ogg" id="5_6h6op"]
 
 [node name="stanokgas" type="Node2D" unique_id=1617220151]
 script = ExtResource("1_qdwwt")
@@ -13,3 +15,11 @@ station_type = "gas"
 texture = ExtResource("2_nq7j8")
 region_enabled = true
 region_rect = Rect2(32, 176, 16, 16)
+
+[node name="Full" type="AudioStreamPlayer2D" parent="." unique_id=743391618]
+stream = ExtResource("4_0x8wm")
+volume_db = -1.0
+
+[node name="Full2" type="AudioStreamPlayer2D" parent="." unique_id=546336493]
+stream = ExtResource("5_6h6op")
+volume_db = -1.0

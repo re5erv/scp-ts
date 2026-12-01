@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://de2c6cr4a6lex" path="res://textures/scp939.png" id="1_pw7fk"]
 [ext_resource type="Script" uid="uid://bi7ff2itphd1h" path="res://scripts/scp_939.gd" id="1_yeopr"]
+[ext_resource type="AudioStream" uid="uid://dnq8brqg1ctkf" path="res://sounds/Walk1.ogg" id="3_sy665"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2osso"]
 atlas = ExtResource("1_pw7fk")
@@ -71,3 +72,7 @@ shape = SubResource("CapsuleShape2D_bhunq")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1669671559]
 target_position = Vector2(0, -44)
+
+[node name="Walk" type="AudioStreamPlayer2D" parent="." unique_id=1343773571]
+stream = ExtResource("3_sy665")
+max_distance = 300.0

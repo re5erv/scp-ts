@@ -6,6 +6,14 @@
 [ext_resource type="SpriteFrames" uid="uid://ddhvycw8kom6j" path="res://SpriteFrames/nogi.tres" id="3_w407g"]
 [ext_resource type="PackedScene" uid="uid://bd7fomi4qe2sr" path="res://gui/hu_dnto.tscn" id="4_3prlf"]
 [ext_resource type="Script" uid="uid://fp14e01576aw" path="res://scripts/camera_2d.gd" id="5_w407g"]
+[ext_resource type="Script" uid="uid://dcw45223bpgmx" path="res://scripts/walk.gd" id="7_e6bw6"]
+[ext_resource type="AudioStream" uid="uid://cjrvns8kj7ox8" path="res://sounds/Run1.ogg" id="8_6jdwu"]
+[ext_resource type="AudioStream" uid="uid://cp34dlgvxeqfg" path="res://sounds/Run2.ogg" id="9_whkhk"]
+[ext_resource type="AudioStream" uid="uid://2igwvbtpjry3" path="res://sounds/Run3.ogg" id="10_5uftt"]
+[ext_resource type="AudioStream" uid="uid://bslqxkqot66kx" path="res://sounds/Run4.ogg" id="11_3frgb"]
+[ext_resource type="AudioStream" uid="uid://cmsxsrwh41mh6" path="res://sounds/Damage3.ogg" id="12_5uftt"]
+[ext_resource type="AudioStream" uid="uid://h786xxv6w6fw" path="res://sounds/Tool1.ogg" id="13_3frgb"]
+[ext_resource type="AudioStream" uid="uid://dvlge80re576b" path="res://sounds/Tool2.ogg" id="14_ba8ao"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hyrlu"]
 radius = 6.0
@@ -31,7 +39,7 @@ z_index = -1
 sprite_frames = ExtResource("3_w407g")
 animation = &"CrabLeft"
 
-[node name="HUDnto" parent="." unique_id=1770919541 instance=ExtResource("4_3prlf")]
+[node name="HUDnto" parent="." unique_id=1770919541 groups=["hud"] instance=ExtResource("4_3prlf")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=70920804]
 script = ExtResource("5_w407g")
@@ -40,3 +48,31 @@ script = ExtResource("5_w407g")
 z_index = 4
 sprite_frames = ExtResource("2_3prlf")
 animation = &"Larp"
+
+[node name="Walk" type="Node" parent="." unique_id=782930611]
+script = ExtResource("7_e6bw6")
+
+[node name="Run1" type="AudioStreamPlayer" parent="Walk" unique_id=2121171798]
+stream = ExtResource("8_6jdwu")
+volume_db = -1.0
+
+[node name="Run2" type="AudioStreamPlayer" parent="Walk" unique_id=1951388718]
+stream = ExtResource("9_whkhk")
+volume_db = -1.0
+
+[node name="Run3" type="AudioStreamPlayer" parent="Walk" unique_id=699517640]
+stream = ExtResource("10_5uftt")
+volume_db = -1.0
+
+[node name="Run4" type="AudioStreamPlayer" parent="Walk" unique_id=674448904]
+stream = ExtResource("11_3frgb")
+volume_db = -1.0
+
+[node name="Damage3" type="AudioStreamPlayer" parent="." unique_id=20754685]
+stream = ExtResource("12_5uftt")
+
+[node name="Tool1" type="AudioStreamPlayer" parent="." unique_id=2067517254]
+stream = ExtResource("13_3frgb")
+
+[node name="Tool2" type="AudioStreamPlayer" parent="." unique_id=731062850]
+stream = ExtResource("14_ba8ao")
